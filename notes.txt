@@ -1,0 +1,2 @@
+-Learned the Linux+git setup commands already
+_practicing those commands today
