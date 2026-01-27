@@ -1,5 +1,11 @@
-const fs = require('fs');
-fs.writeFile('progress.txt', "I am writing the fs module on day 2", (err) => {
-if(err) throw err; 
-console.log("progress.txt has been created by node.js");
+const express = require("express");
+const app = express();
+const PORT = 3000;
+
+app.get("/",(req,res) => {
+res.send("Backend is running");
+});
+
+app.listen(PORT, ()=> {
+console.log(`Server is running on the ${PORT}`);
 });
