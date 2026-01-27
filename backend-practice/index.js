@@ -1,12 +1,18 @@
-require("dotenv").config();
 const express = require("express");
 const app = express();
-const routes = require("./routes");
-const PORT = 3000;
+
 
 app.use(express.json());
 
-app.use("/",routes);
+const healthRoute = require("./routes/health");
+app.use("/api", healthRoute);
+
+
+app.get("/",(req,res) =>{
+	res.send("Backend is running ");
+});
+
+const PORT = 3000;
 
 app.listen(PORT, ()=> {
 console.log(`Server is running on the ${PORT}`);
